@@ -118,7 +118,9 @@ export function createApp(router) {
         const text = checkText(body.text, 'text');
         return send(res, 200, router.predict(text, { k: 3 }));
       }
-      if (route === 'POST /api/route/batch') {
+      // /api/batch is the hosted path: Vercel's api/[...path] catch-all only matches one
+      // segment, so the two-segment path below works on the local server only.
+      if (route === 'POST /api/route/batch' || route === 'POST /api/batch') {
         const body = await readJson(req);
         if (!Array.isArray(body.messages) || body.messages.length === 0) {
           return fail(res, 400, 'invalid_request', 'messages must be a non-empty array');
