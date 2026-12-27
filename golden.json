@@ -1,0 +1,2802 @@
+[
+{
+"text": "please tell my bank i'll be in anchorage this week",
+"label": "travel_notification",
+"pred": "travel_notification",
+"confidence": 0.9996,
+"decision": "auto_route"
+},
+{
+"text": "siri, book a car rental to the poconos today right now",
+"label": "car_rental",
+"pred": "car_rental",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "what is 1243 times 45",
+"label": "calculator",
+"pred": "calculator",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "is anything on my calendar for june 22nd",
+"label": "calendar",
+"pred": "calendar",
+"confidence": 0.8375,
+"decision": "auto_route"
+},
+{
+"text": "how many mexican pesos is a us dollar worth",
+"label": "exchange_rate",
+"pred": "exchange_rate",
+"confidence": 0.9955,
+"decision": "auto_route"
+},
+{
+"text": "that is incorrect",
+"label": "no",
+"pred": "no",
+"confidence": 0.9882,
+"decision": "auto_route"
+},
+{
+"text": "you can stop talking ai",
+"label": "cancel",
+"pred": "cancel",
+"confidence": 0.9977,
+"decision": "auto_route"
+},
+{
+"text": "can i reach seattle with this amount of fuel",
+"label": "gas",
+"pred": "gas_type",
+"confidence": 0.6176,
+"decision": "auto_route"
+},
+{
+"text": "is there any meetings from 5 to 6 pm",
+"label": "meeting_schedule",
+"pred": "meeting_schedule",
+"confidence": 0.9633,
+"decision": "auto_route"
+},
+{
+"text": "there is no way in heck that is true",
+"label": "no",
+"pred": "no",
+"confidence": 0.9327,
+"decision": "auto_route"
+},
+{
+"text": "talk faster",
+"label": "change_speed",
+"pred": "change_speed",
+"confidence": 0.9993,
+"decision": "auto_route"
+},
+{
+"text": "talk to me in a different accent",
+"label": "change_accent",
+"pred": "change_accent",
+"confidence": 0.9097,
+"decision": "auto_route"
+},
+{
+"text": "where would century bank have their routing number listed",
+"label": "routing",
+"pred": "routing",
+"confidence": 0.9973,
+"decision": "auto_route"
+},
+{
+"text": "when will my credit card no longer be good",
+"label": "expiration_date",
+"pred": "expiration_date",
+"confidence": 0.85,
+"decision": "auto_route"
+},
+{
+"text": "how many parks are within 20 miles of me",
+"label": "oos",
+"pred": "measurement_conversion",
+"confidence": 0.5435,
+"decision": "escalate"
+},
+{
+"text": "is milk on my shopping list",
+"label": "shopping_list",
+"pred": "shopping_list",
+"confidence": 0.962,
+"decision": "auto_route"
+},
+{
+"text": "i need you to call the phone company for me",
+"label": "make_call",
+"pred": "make_call",
+"confidence": 0.9997,
+"decision": "auto_route"
+},
+{
+"text": "how many weeks ago was my car in the shop",
+"label": "last_maintenance",
+"pred": "last_maintenance",
+"confidence": 0.9948,
+"decision": "auto_route"
+},
+{
+"text": "how much money do i have in my various bank accounts",
+"label": "balance",
+"pred": "balance",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "do i need a visa for south korea",
+"label": "international_visa",
+"pred": "international_visa",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "has ko gone up or down",
+"label": "oos",
+"pred": "change_speed",
+"confidence": 0.2111,
+"decision": "escalate"
+},
+{
+"text": "what do i call you, ai",
+"label": "what_is_your_name",
+"pred": "what_is_your_name",
+"confidence": 0.946,
+"decision": "auto_route"
+},
+{
+"text": "tell me how to rollover my 401k",
+"label": "rollover_401k",
+"pred": "rollover_401k",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "what's the meaning of naff",
+"label": "definition",
+"pred": "definition",
+"confidence": 0.7801,
+"decision": "auto_route"
+},
+{
+"text": "please stop talking",
+"label": "cancel",
+"pred": "cancel",
+"confidence": 0.9993,
+"decision": "auto_route"
+},
+{
+"text": "can i make a car maintenance appointment",
+"label": "schedule_maintenance",
+"pred": "schedule_maintenance",
+"confidence": 0.9921,
+"decision": "auto_route"
+},
+{
+"text": "what is my card's apr rate",
+"label": "apr",
+"pred": "apr",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "how many calories are in a sandwich",
+"label": "calories",
+"pred": "calories",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "what is the lowest amount i can pay for my hospital bill",
+"label": "min_payment",
+"pred": "min_payment",
+"confidence": 0.9988,
+"decision": "auto_route"
+},
+{
+"text": "cancel my reservation for dinner this saturday, please",
+"label": "cancel_reservation",
+"pred": "cancel_reservation",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "how do i get to central park by foot",
+"label": "directions",
+"pred": "directions",
+"confidence": 0.9482,
+"decision": "auto_route"
+},
+{
+"text": "no, definitely not",
+"label": "no",
+"pred": "no",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "tell me status of my day off request",
+"label": "pto_request_status",
+"pred": "pto_request_status",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "how much total have i spent on fast food lately",
+"label": "spending_history",
+"pred": "spending_history",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "i didn't catch that",
+"label": "repeat",
+"pred": "repeat",
+"confidence": 0.9389,
+"decision": "auto_route"
+},
+{
+"text": "how many transactions do i have on flower shops from last wednesday between 2pm and 7pm",
+"label": "transactions",
+"pred": "transactions",
+"confidence": 0.7096,
+"decision": "auto_route"
+},
+{
+"text": "what are the new player rankings for the nhl",
+"label": "oos",
+"pred": "restaurant_reviews",
+"confidence": 0.7175,
+"decision": "auto_route"
+},
+{
+"text": "can i apply here for a new card",
+"label": "new_card",
+"pred": "new_card",
+"confidence": 0.9954,
+"decision": "auto_route"
+},
+{
+"text": "how many dollars can i get for 20 yen",
+"label": "exchange_rate",
+"pred": "exchange_rate",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "how do i know when to get the tires changed on my car",
+"label": "tire_change",
+"pred": "tire_change",
+"confidence": 0.9243,
+"decision": "auto_route"
+},
+{
+"text": "how much do i take home yearly",
+"label": "income",
+"pred": "income",
+"confidence": 0.9729,
+"decision": "auto_route"
+},
+{
+"text": "list the contents of my safety deposit box at the bank",
+"label": "oos",
+"pred": "todo_list_update",
+"confidence": 0.1356,
+"decision": "escalate"
+},
+{
+"text": "will you create a timer for me",
+"label": "timer",
+"pred": "timer",
+"confidence": 0.9994,
+"decision": "auto_route"
+},
+{
+"text": "let my bank know i'll be in ireland from may 01, 2019 to august 02, 2019",
+"label": "travel_notification",
+"pred": "travel_notification",
+"confidence": 0.9973,
+"decision": "auto_route"
+},
+{
+"text": "i am asking you to add this song to my country music playlist",
+"label": "update_playlist",
+"pred": "update_playlist",
+"confidence": 0.9992,
+"decision": "auto_route"
+},
+{
+"text": "which vaccines are meant for cuba",
+"label": "vaccines",
+"pred": "vaccines",
+"confidence": 0.8917,
+"decision": "auto_route"
+},
+{
+"text": "i want some nike's, is there enough in my wells fargo account",
+"label": "balance",
+"pred": "balance",
+"confidence": 0.9801,
+"decision": "auto_route"
+},
+{
+"text": "what time is it in the mountain timezone",
+"label": "time",
+"pred": "time",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "what time did i put in my first load of laundry",
+"label": "oos",
+"pred": "time",
+"confidence": 0.5231,
+"decision": "escalate"
+},
+{
+"text": "what are good thai dishes",
+"label": "meal_suggestion",
+"pred": "restaurant_suggestion",
+"confidence": 0.8476,
+"decision": "auto_route"
+},
+{
+"text": "please force my account to freeze",
+"label": "freeze_account",
+"pred": "freeze_account",
+"confidence": 0.9977,
+"decision": "auto_route"
+},
+{
+"text": "how many days left until the next day out of work",
+"label": "next_holiday",
+"pred": "next_holiday",
+"confidence": 0.9952,
+"decision": "auto_route"
+},
+{
+"text": "why did my bank place a hold on my bank account",
+"label": "account_blocked",
+"pred": "account_blocked",
+"confidence": 0.9948,
+"decision": "auto_route"
+},
+{
+"text": "can you tell me who made you",
+"label": "who_made_you",
+"pred": "who_made_you",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "that's not correct",
+"label": "no",
+"pred": "no",
+"confidence": 0.9938,
+"decision": "auto_route"
+},
+{
+"text": "one and three pm are there meeting rooms open",
+"label": "schedule_meeting",
+"pred": "schedule_meeting",
+"confidence": 0.9993,
+"decision": "auto_route"
+},
+{
+"text": "find out how to deodorize a car",
+"label": "oos",
+"pred": "car_rental",
+"confidence": 0.9136,
+"decision": "auto_route"
+},
+{
+"text": "i'd rather call you gloria",
+"label": "change_ai_name",
+"pred": "change_ai_name",
+"confidence": 0.6857,
+"decision": "auto_route"
+},
+{
+"text": "can you tell me why my card got declined",
+"label": "card_declined",
+"pred": "card_declined",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "can you link up with my phone",
+"label": "sync_device",
+"pred": "sync_device",
+"confidence": 0.9976,
+"decision": "auto_route"
+},
+{
+"text": "how's my credit score",
+"label": "credit_score",
+"pred": "credit_score",
+"confidence": 0.9586,
+"decision": "auto_route"
+},
+{
+"text": "i need you to order a new pair of eyeglasses for me",
+"label": "oos",
+"pred": "order",
+"confidence": 0.9848,
+"decision": "auto_route"
+},
+{
+"text": "what did i spend on beer last month",
+"label": "spending_history",
+"pred": "spending_history",
+"confidence": 0.9898,
+"decision": "auto_route"
+},
+{
+"text": "how healthy is blueberrys",
+"label": "nutrition_info",
+"pred": "nutrition_info",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "when should you use a dry cleaner",
+"label": "oos",
+"pred": "change_accent",
+"confidence": 0.1911,
+"decision": "escalate"
+},
+{
+"text": "how much was my last target trip",
+"label": "transactions",
+"pred": "last_maintenance",
+"confidence": 0.4715,
+"decision": "escalate"
+},
+{
+"text": "how much does my bank account have",
+"label": "balance",
+"pred": "account_blocked",
+"confidence": 0.5956,
+"decision": "auto_route"
+},
+{
+"text": "i want to get the w-2 form",
+"label": "w2",
+"pred": "w2",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "how soon can i expect a replacement card for my lost card to arrive",
+"label": "replacement_card_duration",
+"pred": "replacement_card_duration",
+"confidence": 0.9994,
+"decision": "auto_route"
+},
+{
+"text": "how much of the gas do i have left",
+"label": "gas",
+"pred": "gas",
+"confidence": 0.9993,
+"decision": "auto_route"
+},
+{
+"text": "do you know if meeting rooms are open to use 1-2",
+"label": "schedule_meeting",
+"pred": "schedule_meeting",
+"confidence": 0.9972,
+"decision": "auto_route"
+},
+{
+"text": "call to mom",
+"label": "make_call",
+"pred": "make_call",
+"confidence": 0.999,
+"decision": "auto_route"
+},
+{
+"text": "when does tiger woods play next",
+"label": "oos",
+"pred": "next_holiday",
+"confidence": 0.3716,
+"decision": "escalate"
+},
+{
+"text": "will i be charged a transaction fee on my discover card in cuba",
+"label": "international_fees",
+"pred": "international_fees",
+"confidence": 0.9971,
+"decision": "auto_route"
+},
+{
+"text": "can you tell me how to change my oil and what kind i use",
+"label": "oil_change_how",
+"pred": "oil_change_how",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "where can i find my gas tank",
+"label": "gas",
+"pred": "gas",
+"confidence": 0.9965,
+"decision": "auto_route"
+},
+{
+"text": "\"i'm going on a flight from lax and going to phl, which is only $120 on june 15th",
+"label": "book_flight",
+"pred": "book_flight",
+"confidence": 0.9966,
+"decision": "auto_route"
+},
+{
+"text": "i want to transfer my 401k",
+"label": "rollover_401k",
+"pred": "rollover_401k",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "i need to give my location to macy and george",
+"label": "share_location",
+"pred": "share_location",
+"confidence": 0.9988,
+"decision": "auto_route"
+},
+{
+"text": "is the movie avatar culturally insensitive",
+"label": "oos",
+"pred": "weather",
+"confidence": 0.0883,
+"decision": "escalate"
+},
+{
+"text": "so far how much pto have i used",
+"label": "pto_used",
+"pred": "pto_used",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "in what movie did mrs congeniality feature a contestant championing for world peace",
+"label": "oos",
+"pred": "goodbye",
+"confidence": 0.2848,
+"decision": "escalate"
+},
+{
+"text": "where did i last place my remote",
+"label": "oos",
+"pred": "last_maintenance",
+"confidence": 0.5209,
+"decision": "escalate"
+},
+{
+"text": "tell me what the date will be in 5 days",
+"label": "date",
+"pred": "date",
+"confidence": 0.9996,
+"decision": "auto_route"
+},
+{
+"text": "can you disconnect yourself from my phone",
+"label": "sync_device",
+"pred": "sync_device",
+"confidence": 0.9979,
+"decision": "auto_route"
+},
+{
+"text": "is my tire pressure high",
+"label": "tire_pressure",
+"pred": "tire_pressure",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "both could be",
+"label": "maybe",
+"pred": "maybe",
+"confidence": 0.998,
+"decision": "auto_route"
+},
+{
+"text": "put in a request for cashing in credit points",
+"label": "redeem_rewards",
+"pred": "pto_request",
+"confidence": 0.9003,
+"decision": "auto_route"
+},
+{
+"text": "check on my to-do list items",
+"label": "todo_list",
+"pred": "todo_list",
+"confidence": 0.979,
+"decision": "auto_route"
+},
+{
+"text": "what gas goes in the vehicle",
+"label": "gas_type",
+"pred": "gas_type",
+"confidence": 0.8593,
+"decision": "auto_route"
+},
+{
+"text": "the statement is false",
+"label": "no",
+"pred": "no",
+"confidence": 0.9978,
+"decision": "auto_route"
+},
+{
+"text": "can you tell me my vehicles mpg",
+"label": "mpg",
+"pred": "mpg",
+"confidence": 0.9598,
+"decision": "auto_route"
+},
+{
+"text": "when's my next pay day",
+"label": "payday",
+"pred": "next_holiday",
+"confidence": 0.6235,
+"decision": "auto_route"
+},
+{
+"text": "how are you doing",
+"label": "greeting",
+"pred": "greeting",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "what company were you designed by",
+"label": "who_made_you",
+"pred": "who_made_you",
+"confidence": 0.9955,
+"decision": "auto_route"
+},
+{
+"text": "is the breakfast place full in the mornings",
+"label": "how_busy",
+"pred": "food_last",
+"confidence": 0.3965,
+"decision": "escalate"
+},
+{
+"text": "time my next run at the boston marathon",
+"label": "oos",
+"pred": "next_holiday",
+"confidence": 0.3626,
+"decision": "escalate"
+},
+{
+"text": "show me my ten most recent transactions on account xyz",
+"label": "transactions",
+"pred": "transactions",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "tell me a summary of reviews that oakley frogskins get on amazon",
+"label": "oos",
+"pred": "order",
+"confidence": 0.328,
+"decision": "escalate"
+},
+{
+"text": "how is the weather in austin",
+"label": "weather",
+"pred": "weather",
+"confidence": 0.998,
+"decision": "auto_route"
+},
+{
+"text": "how much sugar was in my urine this morning",
+"label": "oos",
+"pred": "balance",
+"confidence": 0.3025,
+"decision": "escalate"
+},
+{
+"text": "how long do i have to wait to get a day off",
+"label": "next_holiday",
+"pred": "how_busy",
+"confidence": 0.7504,
+"decision": "auto_route"
+},
+{
+"text": "instruct a list of all the brands of cereal manufactured by kelloggs",
+"label": "oos",
+"pred": "todo_list_update",
+"confidence": 0.2811,
+"decision": "escalate"
+},
+{
+"text": "read my friend's text message",
+"label": "oos",
+"pred": "text",
+"confidence": 0.9986,
+"decision": "auto_route"
+},
+{
+"text": "i have some charges on my account from old navy that aren't mine",
+"label": "report_fraud",
+"pred": "report_fraud",
+"confidence": 0.9742,
+"decision": "auto_route"
+},
+{
+"text": "how would they say butter in zambia",
+"label": "translate",
+"pred": "translate",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "what can you tell me about flight dl123",
+"label": "flight_status",
+"pred": "flight_status",
+"confidence": 0.9924,
+"decision": "auto_route"
+},
+{
+"text": "what is the best time to go to get a burger without a line",
+"label": "how_busy",
+"pred": "distance",
+"confidence": 0.4504,
+"decision": "escalate"
+},
+{
+"text": "recommend a flood clean up service",
+"label": "oos",
+"pred": "restaurant_suggestion",
+"confidence": 0.1874,
+"decision": "escalate"
+},
+{
+"text": "i need your to reset to factory settings",
+"label": "reset_settings",
+"pred": "reset_settings",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "call me shane",
+"label": "change_user_name",
+"pred": "change_user_name",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "what is the sum of eleven and ten",
+"label": "calculator",
+"pred": "calculator",
+"confidence": 0.9896,
+"decision": "auto_route"
+},
+{
+"text": "change sound setting to whisper",
+"label": "whisper_mode",
+"pred": "whisper_mode",
+"confidence": 0.9969,
+"decision": "auto_route"
+},
+{
+"text": "how much do i pay the irs",
+"label": "taxes",
+"pred": "taxes",
+"confidence": 0.938,
+"decision": "auto_route"
+},
+{
+"text": "what is the process for reporting my card as lost",
+"label": "report_lost_card",
+"pred": "report_lost_card",
+"confidence": 0.9891,
+"decision": "auto_route"
+},
+{
+"text": "show me the best times to book flights for traveling to another country",
+"label": "oos",
+"pred": "book_flight",
+"confidence": 0.1868,
+"decision": "escalate"
+},
+{
+"text": "should i apply for a visa if i am traveling to mexico",
+"label": "international_visa",
+"pred": "international_visa",
+"confidence": 0.7765,
+"decision": "auto_route"
+},
+{
+"text": "give me examples of what to ask you",
+"label": "what_can_i_ask_you",
+"pred": "what_can_i_ask_you",
+"confidence": 0.9948,
+"decision": "auto_route"
+},
+{
+"text": "reserve a table at tropicana for 5 people under the name martins for 8pm",
+"label": "restaurant_reservation",
+"pred": "restaurant_reservation",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "is my order on its way or what's going on",
+"label": "order_status",
+"pred": "order_status",
+"confidence": 0.9741,
+"decision": "auto_route"
+},
+{
+"text": "pay my electric bill for me",
+"label": "pay_bill",
+"pred": "pay_bill",
+"confidence": 0.9972,
+"decision": "auto_route"
+},
+{
+"text": "could you send a text to bill saying no",
+"label": "text",
+"pred": "text",
+"confidence": 0.9992,
+"decision": "auto_route"
+},
+{
+"text": "what are the size limits regarding-carry on bags",
+"label": "carry_on",
+"pred": "carry_on",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "which houses do not have automatic spot lights in front of their garage",
+"label": "oos",
+"pred": "smart_home",
+"confidence": 0.3633,
+"decision": "escalate"
+},
+{
+"text": "i was trying to buy food at publix but my card got declined",
+"label": "card_declined",
+"pred": "card_declined",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "move forward one song",
+"label": "next_song",
+"pred": "next_song",
+"confidence": 0.9878,
+"decision": "auto_route"
+},
+{
+"text": "set a timer for 5 minutes from now",
+"label": "timer",
+"pred": "timer",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "what does a flashing yellow light mean",
+"label": "oos",
+"pred": "definition",
+"confidence": 0.9951,
+"decision": "auto_route"
+},
+{
+"text": "i want to hear cool bee facts",
+"label": "fun_fact",
+"pred": "fun_fact",
+"confidence": 0.8013,
+"decision": "auto_route"
+},
+{
+"text": "what is the best way to kill microbes",
+"label": "oos",
+"pred": "recipe",
+"confidence": 0.6236,
+"decision": "auto_route"
+},
+{
+"text": "i lost my phone can you help me",
+"label": "find_phone",
+"pred": "find_phone",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "what's the status for my delta flight this afternoon",
+"label": "flight_status",
+"pred": "flight_status",
+"confidence": 0.9994,
+"decision": "auto_route"
+},
+{
+"text": "how do i set up a direct deposit for my paycheck",
+"label": "direct_deposit",
+"pred": "direct_deposit",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "say my name",
+"label": "user_name",
+"pred": "user_name",
+"confidence": 0.9958,
+"decision": "auto_route"
+},
+{
+"text": "i was trying to get food at publix, why was my card declined",
+"label": "card_declined",
+"pred": "card_declined",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "can i use skim milk instead of 2% in the recipe",
+"label": "ingredient_substitution",
+"pred": "ingredient_substitution",
+"confidence": 0.9996,
+"decision": "auto_route"
+},
+{
+"text": "i need some suggestions for dinner places tonight",
+"label": "restaurant_suggestion",
+"pred": "meal_suggestion",
+"confidence": 0.9815,
+"decision": "auto_route"
+},
+{
+"text": "google \"odell beckham free agency\"",
+"label": "oos",
+"pred": "what_are_your_hobbies",
+"confidence": 0.1008,
+"decision": "escalate"
+},
+{
+"text": "let's go to the next song please",
+"label": "next_song",
+"pred": "next_song",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "whats the fuel economy of this car",
+"label": "mpg",
+"pred": "mpg",
+"confidence": 0.9988,
+"decision": "auto_route"
+},
+{
+"text": "can you tell me how to set up direct deposit",
+"label": "direct_deposit",
+"pred": "direct_deposit",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "i can't use my card because it\u2019s messed up",
+"label": "damaged_card",
+"pred": "damaged_card",
+"confidence": 0.9944,
+"decision": "auto_route"
+},
+{
+"text": "5 people are going to be at tropicana by 8pm, reserve the table under martins name please",
+"label": "restaurant_reservation",
+"pred": "restaurant_reservation",
+"confidence": 0.3727,
+"decision": "escalate"
+},
+{
+"text": "i need to make an appointment for an oil change, please",
+"label": "schedule_maintenance",
+"pred": "schedule_maintenance",
+"confidence": 0.999,
+"decision": "auto_route"
+},
+{
+"text": "regards",
+"label": "goodbye",
+"pred": "cancel",
+"confidence": 0.0698,
+"decision": "escalate"
+},
+{
+"text": "what should you do if you can't be bothered to get out of bed",
+"label": "oos",
+"pred": "what_can_i_ask_you",
+"confidence": 0.4083,
+"decision": "escalate"
+},
+{
+"text": "what's the way for delta to cancel a flight",
+"label": "oos",
+"pred": "book_flight",
+"confidence": 0.7258,
+"decision": "auto_route"
+},
+{
+"text": "what steps should be taken to jump start a car",
+"label": "jump_start",
+"pred": "jump_start",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "i need a pasta recipe",
+"label": "recipe",
+"pred": "recipe",
+"confidence": 0.9971,
+"decision": "auto_route"
+},
+{
+"text": "find me the exchange rate between usd and cad",
+"label": "exchange_rate",
+"pred": "exchange_rate",
+"confidence": 0.9997,
+"decision": "auto_route"
+},
+{
+"text": "would you say it again please",
+"label": "repeat",
+"pred": "repeat",
+"confidence": 0.9991,
+"decision": "auto_route"
+},
+{
+"text": "what are some good games for my android phone",
+"label": "oos",
+"pred": "travel_suggestion",
+"confidence": 0.7777,
+"decision": "auto_route"
+},
+{
+"text": "are there any meetings between 2 and 5 pm",
+"label": "meeting_schedule",
+"pred": "meeting_schedule",
+"confidence": 0.9902,
+"decision": "auto_route"
+},
+{
+"text": "i need to know the price of my car payment and insurance please",
+"label": "bill_balance",
+"pred": "insurance_change",
+"confidence": 0.2431,
+"decision": "escalate"
+},
+{
+"text": "recipes for garlic bread please",
+"label": "recipe",
+"pred": "ingredient_substitution",
+"confidence": 0.4024,
+"decision": "escalate"
+},
+{
+"text": "is it ok to use oil spray instead of canola oil",
+"label": "ingredient_substitution",
+"pred": "ingredient_substitution",
+"confidence": 0.9715,
+"decision": "auto_route"
+},
+{
+"text": "for checkbooks can i order them for my chase account",
+"label": "order_checks",
+"pred": "order_checks",
+"confidence": 0.9965,
+"decision": "auto_route"
+},
+{
+"text": "what is 592 minus 124",
+"label": "calculator",
+"pred": "calculator",
+"confidence": 0.9965,
+"decision": "auto_route"
+},
+{
+"text": "when can i expect meal of salmon to be finished",
+"label": "cook_time",
+"pred": "meal_suggestion",
+"confidence": 0.2044,
+"decision": "escalate"
+},
+{
+"text": "what amount is my income",
+"label": "income",
+"pred": "income",
+"confidence": 0.9983,
+"decision": "auto_route"
+},
+{
+"text": "it was great to talk to you",
+"label": "goodbye",
+"pred": "goodbye",
+"confidence": 0.9996,
+"decision": "auto_route"
+},
+{
+"text": "um, i'm not quite sure",
+"label": "maybe",
+"pred": "maybe",
+"confidence": 0.9986,
+"decision": "auto_route"
+},
+{
+"text": "when was my car last in the shop",
+"label": "last_maintenance",
+"pred": "last_maintenance",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "can you check how many steps i have walked in the last week from my phone app",
+"label": "oos",
+"pred": "sync_device",
+"confidence": 0.3758,
+"decision": "escalate"
+},
+{
+"text": "recite the items i'm planning to purchase",
+"label": "shopping_list",
+"pred": "order",
+"confidence": 0.8617,
+"decision": "auto_route"
+},
+{
+"text": "lost report card, need new one",
+"label": "report_lost_card",
+"pred": "report_lost_card",
+"confidence": 0.9709,
+"decision": "auto_route"
+},
+{
+"text": "how much of a credit limit does visa allow",
+"label": "credit_limit",
+"pred": "credit_limit",
+"confidence": 0.6616,
+"decision": "auto_route"
+},
+{
+"text": "when was the gold rush",
+"label": "oos",
+"pred": "payday",
+"confidence": 0.4749,
+"decision": "escalate"
+},
+{
+"text": "what kind of paint do makeup artists use",
+"label": "oos",
+"pred": "plug_type",
+"confidence": 0.4997,
+"decision": "escalate"
+},
+{
+"text": "please give me a quick tutorial on jump starting my car",
+"label": "jump_start",
+"pred": "jump_start",
+"confidence": 0.9971,
+"decision": "auto_route"
+},
+{
+"text": "please let's speak in spanish",
+"label": "change_language",
+"pred": "change_language",
+"confidence": 0.9968,
+"decision": "auto_route"
+},
+{
+"text": "id like to change your name to max",
+"label": "change_ai_name",
+"pred": "change_ai_name",
+"confidence": 0.9992,
+"decision": "auto_route"
+},
+{
+"text": "turn to volume 4",
+"label": "change_volume",
+"pred": "change_volume",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "pardon, i didn't hear you",
+"label": "repeat",
+"pred": "repeat",
+"confidence": 0.998,
+"decision": "auto_route"
+},
+{
+"text": "can you let michael and julie know my location",
+"label": "share_location",
+"pred": "share_location",
+"confidence": 0.9816,
+"decision": "auto_route"
+},
+{
+"text": "what are the steps to rollover my 401k",
+"label": "rollover_401k",
+"pred": "rollover_401k",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "how do i order some more checks for my usaa account",
+"label": "order_checks",
+"pred": "order_checks",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "absolutely",
+"label": "yes",
+"pred": "yes",
+"confidence": 0.9785,
+"decision": "auto_route"
+},
+{
+"text": "what do i need to do to cook a chicken",
+"label": "recipe",
+"pred": "cook_time",
+"confidence": 0.666,
+"decision": "auto_route"
+},
+{
+"text": "when does milk will go bad",
+"label": "food_last",
+"pred": "food_last",
+"confidence": 0.9978,
+"decision": "auto_route"
+},
+{
+"text": "walk me through the steps involved in changing my oil",
+"label": "oil_change_how",
+"pred": "oil_change_how",
+"confidence": 0.9605,
+"decision": "auto_route"
+},
+{
+"text": "what's tomorrow's date",
+"label": "date",
+"pred": "date",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "what is the calorie content in bananas",
+"label": "calories",
+"pred": "calories",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "please tell me your age",
+"label": "how_old_are_you",
+"pred": "how_old_are_you",
+"confidence": 0.9997,
+"decision": "auto_route"
+},
+{
+"text": "who do you take your orders from",
+"label": "who_do_you_work_for",
+"pred": "who_do_you_work_for",
+"confidence": 0.995,
+"decision": "auto_route"
+},
+{
+"text": "michael will reserve a table for two at 7:00pm for olive garden",
+"label": "restaurant_reservation",
+"pred": "restaurant_reservation",
+"confidence": 0.9985,
+"decision": "auto_route"
+},
+{
+"text": "what is the procedure for signing up for a new allstate plan",
+"label": "insurance_change",
+"pred": "new_card",
+"confidence": 0.7048,
+"decision": "auto_route"
+},
+{
+"text": "where were you put together",
+"label": "where_are_you_from",
+"pred": "where_are_you_from",
+"confidence": 0.9983,
+"decision": "auto_route"
+},
+{
+"text": "how old is jennifer aniston",
+"label": "oos",
+"pred": "how_old_are_you",
+"confidence": 0.9997,
+"decision": "auto_route"
+},
+{
+"text": "what things are you able to help me with",
+"label": "what_can_i_ask_you",
+"pred": "what_can_i_ask_you",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "how do i request a vacation",
+"label": "pto_request",
+"pred": "pto_request",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "i need to know traffic patterns heading to the george washington bridge from manhattan",
+"label": "traffic",
+"pred": "traffic",
+"confidence": 0.8161,
+"decision": "auto_route"
+},
+{
+"text": "let me know the ingredients i will need for pasta making",
+"label": "ingredients_list",
+"pred": "ingredients_list",
+"confidence": 0.898,
+"decision": "auto_route"
+},
+{
+"text": "who is your job with",
+"label": "who_do_you_work_for",
+"pred": "who_do_you_work_for",
+"confidence": 0.8497,
+"decision": "auto_route"
+},
+{
+"text": "please play music by acdc",
+"label": "play_music",
+"pred": "play_music",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "what time is a star is born showing",
+"label": "oos",
+"pred": "time",
+"confidence": 0.9818,
+"decision": "auto_route"
+},
+{
+"text": "search for chili recipes",
+"label": "recipe",
+"pred": "recipe",
+"confidence": 0.918,
+"decision": "auto_route"
+},
+{
+"text": "is it possible to make reservations at the new york restaurant",
+"label": "accept_reservations",
+"pred": "accept_reservations",
+"confidence": 0.9969,
+"decision": "auto_route"
+},
+{
+"text": "which type of pets do you have",
+"label": "do_you_have_pets",
+"pred": "do_you_have_pets",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "that is so false",
+"label": "no",
+"pred": "no",
+"confidence": 0.9991,
+"decision": "auto_route"
+},
+{
+"text": "how do you spell the word comity, i need to know",
+"label": "spelling",
+"pred": "spelling",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "i would like assistance moving money from one account to another",
+"label": "transfer",
+"pred": "transfer",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "what's in fashion this month",
+"label": "oos",
+"pred": "bill_balance",
+"confidence": 0.4035,
+"decision": "escalate"
+},
+{
+"text": "my tires should be changed when",
+"label": "tire_change",
+"pred": "tire_change",
+"confidence": 0.9997,
+"decision": "auto_route"
+},
+{
+"text": "tell me the expiration date for my visa card",
+"label": "expiration_date",
+"pred": "expiration_date",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "do americans need visas in canada",
+"label": "international_visa",
+"pred": "travel_suggestion",
+"confidence": 0.2088,
+"decision": "escalate"
+},
+{
+"text": "how would i say i love you if i were german",
+"label": "translate",
+"pred": "translate",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "do i have any meetings scheduled today",
+"label": "meeting_schedule",
+"pred": "meeting_schedule",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "in cleveland, are there any good places that serve clams",
+"label": "restaurant_suggestion",
+"pred": "restaurant_suggestion",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "i need to know the title of this song",
+"label": "what_song",
+"pred": "what_song",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "can you look at what average reviews say about the new windows phone on amazon for me",
+"label": "oos",
+"pred": "restaurant_reviews",
+"confidence": 0.8447,
+"decision": "auto_route"
+},
+{
+"text": "i seem to have lost my phone",
+"label": "find_phone",
+"pred": "find_phone",
+"confidence": 0.9562,
+"decision": "auto_route"
+},
+{
+"text": "was my car in the shop this past week",
+"label": "last_maintenance",
+"pred": "last_maintenance",
+"confidence": 0.9973,
+"decision": "auto_route"
+},
+{
+"text": "what is needed to cook lasagna",
+"label": "ingredients_list",
+"pred": "cook_time",
+"confidence": 0.3015,
+"decision": "escalate"
+},
+{
+"text": "cancel my reservation for dinner this friday, please",
+"label": "cancel_reservation",
+"pred": "cancel_reservation",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "is the phone bill the same as last month",
+"label": "bill_balance",
+"pred": "bill_balance",
+"confidence": 0.2646,
+"decision": "escalate"
+},
+{
+"text": "what does yolo mean",
+"label": "definition",
+"pred": "definition",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "will i be able to visit peru without a travel visa",
+"label": "international_visa",
+"pred": "international_visa",
+"confidence": 0.9843,
+"decision": "auto_route"
+},
+{
+"text": "what bills is congress talking about passing or blocking today",
+"label": "oos",
+"pred": "bill_balance",
+"confidence": 0.3355,
+"decision": "escalate"
+},
+{
+"text": "find articles on essay writing for beginners",
+"label": "oos",
+"pred": "calendar",
+"confidence": 0.5158,
+"decision": "escalate"
+},
+{
+"text": "i want to a book a roundtrip flight from san antonio to dtw departing on friday and returning on wednesday",
+"label": "book_flight",
+"pred": "book_flight",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "i have a bogus transaction from amazon on my account",
+"label": "report_fraud",
+"pred": "report_fraud",
+"confidence": 0.9233,
+"decision": "auto_route"
+},
+{
+"text": "is there meaning in life",
+"label": "meaning_of_life",
+"pred": "meaning_of_life",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "how to activate direct deposit to chase account",
+"label": "direct_deposit",
+"pred": "direct_deposit",
+"confidence": 0.9996,
+"decision": "auto_route"
+},
+{
+"text": "i need to buy something, please",
+"label": "order",
+"pred": "order",
+"confidence": 0.9827,
+"decision": "auto_route"
+},
+{
+"text": "revert to factory settings",
+"label": "reset_settings",
+"pred": "reset_settings",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "let's take a look at the weather",
+"label": "weather",
+"pred": "weather",
+"confidence": 0.9109,
+"decision": "auto_route"
+},
+{
+"text": "can you help me locate my phone",
+"label": "find_phone",
+"pred": "find_phone",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "what did trump do todayu",
+"label": "oos",
+"pred": "spending_history",
+"confidence": 0.3298,
+"decision": "escalate"
+},
+{
+"text": "send me videos of how to do a smoky eye",
+"label": "oos",
+"pred": "recipe",
+"confidence": 0.1719,
+"decision": "escalate"
+},
+{
+"text": "please connect yourself to my main phone",
+"label": "sync_device",
+"pred": "sync_device",
+"confidence": 0.9797,
+"decision": "auto_route"
+},
+{
+"text": "either or",
+"label": "maybe",
+"pred": "maybe",
+"confidence": 0.9996,
+"decision": "auto_route"
+},
+{
+"text": "i want to install new tiles in my kitchen",
+"label": "oos",
+"pred": "balance",
+"confidence": 0.4955,
+"decision": "escalate"
+},
+{
+"text": "tell me how i can file a pleading in circuit court",
+"label": "oos",
+"pred": "translate",
+"confidence": 0.3508,
+"decision": "escalate"
+},
+{
+"text": "how do they filter pollutants out of bottled water",
+"label": "oos",
+"pred": "translate",
+"confidence": 0.4247,
+"decision": "escalate"
+},
+{
+"text": "how many holidays are there and when is the next one here",
+"label": "next_holiday",
+"pred": "next_holiday",
+"confidence": 0.9109,
+"decision": "auto_route"
+},
+{
+"text": "how long do i have to wait to get my refund",
+"label": "oos",
+"pred": "how_busy",
+"confidence": 0.9337,
+"decision": "auto_route"
+},
+{
+"text": "i want a flight from new york to san francisco using delta",
+"label": "book_flight",
+"pred": "book_flight",
+"confidence": 0.9995,
+"decision": "auto_route"
+},
+{
+"text": "play the current tennis match on the tv in the living room",
+"label": "oos",
+"pred": "smart_home",
+"confidence": 0.8275,
+"decision": "auto_route"
+},
+{
+"text": "how are the reviews for the supreme pizza at papa john's",
+"label": "restaurant_reviews",
+"pred": "restaurant_reviews",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "if i get a visa can i travel to japan",
+"label": "international_visa",
+"pred": "international_visa",
+"confidence": 0.9941,
+"decision": "auto_route"
+},
+{
+"text": "could you tell me if you're a real person",
+"label": "are_you_a_bot",
+"pred": "are_you_a_bot",
+"confidence": 0.9993,
+"decision": "auto_route"
+},
+{
+"text": "scan my photos and tell me which hair style is most suiting for my face",
+"label": "oos",
+"pred": "text",
+"confidence": 0.1384,
+"decision": "escalate"
+},
+{
+"text": "please share my federal taxes total with me",
+"label": "taxes",
+"pred": "taxes",
+"confidence": 0.995,
+"decision": "auto_route"
+},
+{
+"text": "tell me how much energy i have consumed so far this year",
+"label": "oos",
+"pred": "pto_used",
+"confidence": 0.9032,
+"decision": "auto_route"
+},
+{
+"text": "order me a blue pin stripe suit from saville row",
+"label": "oos",
+"pred": "order",
+"confidence": 0.9653,
+"decision": "auto_route"
+},
+{
+"text": "find out when my next upcoming payday will be",
+"label": "payday",
+"pred": "payday",
+"confidence": 0.947,
+"decision": "auto_route"
+},
+{
+"text": "how many weeks of vacation time have i earned",
+"label": "pto_balance",
+"pred": "pto_balance",
+"confidence": 0.981,
+"decision": "auto_route"
+},
+{
+"text": "what's my routing number",
+"label": "routing",
+"pred": "routing",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "tell me how to refinish a wooden desk",
+"label": "oos",
+"pred": "recipe",
+"confidence": 0.3116,
+"decision": "escalate"
+},
+{
+"text": "pull up the songs under slow",
+"label": "play_music",
+"pred": "change_speed",
+"confidence": 0.3854,
+"decision": "escalate"
+},
+{
+"text": "turn on the tv",
+"label": "smart_home",
+"pred": "smart_home",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "does it take long to get to yankee stadium in the bronx",
+"label": "distance",
+"pred": "distance",
+"confidence": 0.9987,
+"decision": "auto_route"
+},
+{
+"text": "cancel my subscription to scientific american",
+"label": "oos",
+"pred": "cancel_reservation",
+"confidence": 0.9754,
+"decision": "auto_route"
+},
+{
+"text": "do you know how i order more checks for my well's fargo account",
+"label": "order_checks",
+"pred": "order_checks",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "my card got declined; why",
+"label": "card_declined",
+"pred": "card_declined",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "i need to know the time it takes to get a new credit card sent to someone who lost theirs",
+"label": "replacement_card_duration",
+"pred": "new_card",
+"confidence": 0.593,
+"decision": "auto_route"
+},
+{
+"text": "what do you know about lifes meaning",
+"label": "meaning_of_life",
+"pred": "meaning_of_life",
+"confidence": 0.7578,
+"decision": "auto_route"
+},
+{
+"text": "what is the total number of pets that you have",
+"label": "do_you_have_pets",
+"pred": "do_you_have_pets",
+"confidence": 0.998,
+"decision": "auto_route"
+},
+{
+"text": "how do i get that tax form from my employer",
+"label": "w2",
+"pred": "w2",
+"confidence": 0.9385,
+"decision": "auto_route"
+},
+{
+"text": "put a freeze on my account",
+"label": "freeze_account",
+"pred": "freeze_account",
+"confidence": 0.9989,
+"decision": "auto_route"
+},
+{
+"text": "i need to know how busy denny's is at 6 am",
+"label": "how_busy",
+"pred": "how_busy",
+"confidence": 0.9756,
+"decision": "auto_route"
+},
+{
+"text": "do you speak english",
+"label": "change_language",
+"pred": "change_language",
+"confidence": 0.6578,
+"decision": "auto_route"
+},
+{
+"text": "what is the official language of romania",
+"label": "oos",
+"pred": "calculator",
+"confidence": 0.5119,
+"decision": "escalate"
+},
+{
+"text": "what have i spent on food this month",
+"label": "spending_history",
+"pred": "spending_history",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "what region were you born",
+"label": "where_are_you_from",
+"pred": "where_are_you_from",
+"confidence": 0.9661,
+"decision": "auto_route"
+},
+{
+"text": "what's the cost to have a business card printed",
+"label": "oos",
+"pred": "replacement_card_duration",
+"confidence": 0.1869,
+"decision": "escalate"
+},
+{
+"text": "i need my bank account frozen",
+"label": "freeze_account",
+"pred": "freeze_account",
+"confidence": 0.851,
+"decision": "auto_route"
+},
+{
+"text": "does mr joes pizza usually have a long wait",
+"label": "how_busy",
+"pred": "how_busy",
+"confidence": 0.8958,
+"decision": "auto_route"
+},
+{
+"text": "i need some ideas for a mexican meal",
+"label": "meal_suggestion",
+"pred": "meal_suggestion",
+"confidence": 0.9997,
+"decision": "auto_route"
+},
+{
+"text": "i wanna know where the w2 is",
+"label": "w2",
+"pred": "w2",
+"confidence": 0.9092,
+"decision": "auto_route"
+},
+{
+"text": "i'd like to find some curtains that look good in this room",
+"label": "oos",
+"pred": "book_hotel",
+"confidence": 0.3541,
+"decision": "escalate"
+},
+{
+"text": "unfortunately it would appear that my luggage is totally lost",
+"label": "lost_luggage",
+"pred": "lost_luggage",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "tell my bank i'm in canada the entire week of the 6th to the 13th",
+"label": "travel_notification",
+"pred": "travel_notification",
+"confidence": 0.9866,
+"decision": "auto_route"
+},
+{
+"text": "alexa, buy my grocery list",
+"label": "order",
+"pred": "order",
+"confidence": 0.3473,
+"decision": "escalate"
+},
+{
+"text": "schedule a flight from pittsburgh to arizona on delta",
+"label": "book_flight",
+"pred": "book_flight",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "should i schedule a car maintenance",
+"label": "schedule_maintenance",
+"pred": "schedule_maintenance",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "when is my car's next oil change supposed to be",
+"label": "oil_change_when",
+"pred": "oil_change_when",
+"confidence": 0.9908,
+"decision": "auto_route"
+},
+{
+"text": "look up website on container gardening",
+"label": "oos",
+"pred": "definition",
+"confidence": 0.322,
+"decision": "escalate"
+},
+{
+"text": "how much over will overdraft protection cover",
+"label": "oos",
+"pred": "income",
+"confidence": 0.4478,
+"decision": "escalate"
+},
+{
+"text": "can i change your talking voice",
+"label": "change_speed",
+"pred": "change_speed",
+"confidence": 0.7781,
+"decision": "auto_route"
+},
+{
+"text": "what are my total bills this month",
+"label": "bill_balance",
+"pred": "bill_balance",
+"confidence": 0.9958,
+"decision": "auto_route"
+},
+{
+"text": "are there are any good places in washington that serve cheese pizza",
+"label": "restaurant_suggestion",
+"pred": "restaurant_suggestion",
+"confidence": 0.9974,
+"decision": "auto_route"
+},
+{
+"text": "does travelling to st petersburg require a travel visa",
+"label": "international_visa",
+"pred": "international_visa",
+"confidence": 0.9983,
+"decision": "auto_route"
+},
+{
+"text": "how to change oil and what oil type",
+"label": "oil_change_how",
+"pred": "oil_change_how",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "what is the best way for dealing with the airport",
+"label": "oos",
+"pred": "recipe",
+"confidence": 0.293,
+"decision": "escalate"
+},
+{
+"text": "i gotta jump start my car",
+"label": "jump_start",
+"pred": "jump_start",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "when it my citi card expired",
+"label": "expiration_date",
+"pred": "expiration_date",
+"confidence": 0.3774,
+"decision": "escalate"
+},
+{
+"text": "give me some ideas of how to avoid my credit score lowering",
+"label": "improve_credit_score",
+"pred": "improve_credit_score",
+"confidence": 0.9082,
+"decision": "auto_route"
+},
+{
+"text": "are there reservation for joe and will",
+"label": "confirm_reservation",
+"pred": "confirm_reservation",
+"confidence": 0.5704,
+"decision": "escalate"
+},
+{
+"text": "how much does it cost to use the parking garage downtown",
+"label": "oos",
+"pred": "bill_balance",
+"confidence": 0.1689,
+"decision": "escalate"
+},
+{
+"text": "how much candy have i consumed this week",
+"label": "oos",
+"pred": "spending_history",
+"confidence": 0.8539,
+"decision": "auto_route"
+},
+{
+"text": "so, does it take long to get to dodger stadium in anaheim",
+"label": "distance",
+"pred": "distance",
+"confidence": 0.9994,
+"decision": "auto_route"
+},
+{
+"text": "show me the expiration date for my visa card",
+"label": "expiration_date",
+"pred": "expiration_date",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "can i get some more checkbooks sent to me",
+"label": "order_checks",
+"pred": "order_checks",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "how can i change to new insurance plan",
+"label": "insurance_change",
+"pred": "insurance_change",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "stop, just stop",
+"label": "cancel",
+"pred": "cancel",
+"confidence": 0.9997,
+"decision": "auto_route"
+},
+{
+"text": "how healthy is mcdonalds",
+"label": "nutrition_info",
+"pred": "nutrition_info",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "where can i find bluetooth speakers",
+"label": "order",
+"pred": "w2",
+"confidence": 0.5698,
+"decision": "escalate"
+},
+{
+"text": "when is my meeting with ann",
+"label": "meeting_schedule",
+"pred": "meeting_schedule",
+"confidence": 0.999,
+"decision": "auto_route"
+},
+{
+"text": "speak in dutch",
+"label": "change_language",
+"pred": "change_language",
+"confidence": 0.8566,
+"decision": "auto_route"
+},
+{
+"text": "tell me how to perform cpr",
+"label": "oos",
+"pred": "spelling",
+"confidence": 0.1879,
+"decision": "escalate"
+},
+{
+"text": "has my application for american express gone through yet",
+"label": "application_status",
+"pred": "application_status",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "can you please do a simulated coin flip for me ai",
+"label": "flip_coin",
+"pred": "flip_coin",
+"confidence": 0.9989,
+"decision": "auto_route"
+},
+{
+"text": "what is the most popular movie currently in theaters",
+"label": "oos",
+"pred": "calculator",
+"confidence": 0.1896,
+"decision": "escalate"
+},
+{
+"text": "flip a coin, you're tails and i'm heads",
+"label": "flip_coin",
+"pred": "flip_coin",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "how long until my paycheck shows up",
+"label": "payday",
+"pred": "payday",
+"confidence": 0.8508,
+"decision": "auto_route"
+},
+{
+"text": "is socket converter required in france",
+"label": "plug_type",
+"pred": "plug_type",
+"confidence": 0.9994,
+"decision": "auto_route"
+},
+{
+"text": "what do i have in my bank accounts right now",
+"label": "balance",
+"pred": "balance",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "how does one set up direct deposit to my bank account",
+"label": "direct_deposit",
+"pred": "direct_deposit",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "what's the food can easily get in canada",
+"label": "restaurant_suggestion",
+"pred": "weather",
+"confidence": 0.1577,
+"decision": "escalate"
+},
+{
+"text": "thank you goodbye",
+"label": "goodbye",
+"pred": "thank_you",
+"confidence": 0.9896,
+"decision": "auto_route"
+},
+{
+"text": "i want to rollover my 401k",
+"label": "rollover_401k",
+"pred": "rollover_401k",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "can you do a coin flip for me ai",
+"label": "flip_coin",
+"pred": "flip_coin",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "tell me what the meaning of life is",
+"label": "meaning_of_life",
+"pred": "meaning_of_life",
+"confidence": 0.9983,
+"decision": "auto_route"
+},
+{
+"text": "i need eggs; add them to my shopping list",
+"label": "shopping_list_update",
+"pred": "shopping_list_update",
+"confidence": 0.9979,
+"decision": "auto_route"
+},
+{
+"text": "did i add \"cleaning the foyer\" to my todo list yet",
+"label": "todo_list",
+"pred": "todo_list_update",
+"confidence": 0.8562,
+"decision": "auto_route"
+},
+{
+"text": "get me a list of universities that provide full scholarships in arizona",
+"label": "oos",
+"pred": "todo_list_update",
+"confidence": 0.219,
+"decision": "escalate"
+},
+{
+"text": "why is my dog vomiting after eating",
+"label": "oos",
+"pred": "account_blocked",
+"confidence": 0.775,
+"decision": "auto_route"
+},
+{
+"text": "am i eligible for a new credit card",
+"label": "new_card",
+"pred": "new_card",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "please reserve a table for two at olive garden at 7:00pm for michael",
+"label": "restaurant_reservation",
+"pred": "restaurant_reservation",
+"confidence": 0.9995,
+"decision": "auto_route"
+},
+{
+"text": "is milk in my shopping list if not, add it",
+"label": "shopping_list_update",
+"pred": "shopping_list_update",
+"confidence": 0.998,
+"decision": "auto_route"
+},
+{
+"text": "what is the distance between the goal posts in football",
+"label": "oos",
+"pred": "distance",
+"confidence": 0.27,
+"decision": "escalate"
+},
+{
+"text": "what is the time in the usa",
+"label": "time",
+"pred": "time",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "can you please let me know the status of my capital one application",
+"label": "application_status",
+"pred": "application_status",
+"confidence": 0.6358,
+"decision": "auto_route"
+},
+{
+"text": "i shall know how low are my tires on air",
+"label": "tire_pressure",
+"pred": "tire_pressure",
+"confidence": 0.998,
+"decision": "auto_route"
+},
+{
+"text": "how can i get a limit increase on my discover card",
+"label": "credit_limit_change",
+"pred": "credit_limit_change",
+"confidence": 0.9991,
+"decision": "auto_route"
+},
+{
+"text": "send information on flood clean up to my phone",
+"label": "oos",
+"pred": "sync_device",
+"confidence": 0.9699,
+"decision": "auto_route"
+},
+{
+"text": "display history of sparta",
+"label": "oos",
+"pred": "yes",
+"confidence": 0.095,
+"decision": "escalate"
+},
+{
+"text": "can you get me recipes for eggs please",
+"label": "recipe",
+"pred": "recipe",
+"confidence": 0.2181,
+"decision": "escalate"
+},
+{
+"text": "does the shopping list have apples on it",
+"label": "shopping_list",
+"pred": "shopping_list",
+"confidence": 0.6355,
+"decision": "auto_route"
+},
+{
+"text": "do i need a vaccine for the congo",
+"label": "vaccines",
+"pred": "international_visa",
+"confidence": 0.4073,
+"decision": "escalate"
+},
+{
+"text": "who is the singer on the speaker now",
+"label": "what_song",
+"pred": "smart_home",
+"confidence": 0.9268,
+"decision": "auto_route"
+},
+{
+"text": "travel alert in cuba",
+"label": "travel_alert",
+"pred": "travel_alert",
+"confidence": 0.9991,
+"decision": "auto_route"
+},
+{
+"text": "i need to know how many pounds are in 10 kilos",
+"label": "measurement_conversion",
+"pred": "measurement_conversion",
+"confidence": 0.9986,
+"decision": "auto_route"
+},
+{
+"text": "tell me the pin number for my checking account",
+"label": "pin_change",
+"pred": "pin_change",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "i'd like to set up direct deposit",
+"label": "direct_deposit",
+"pred": "direct_deposit",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "i think i lost my phone",
+"label": "find_phone",
+"pred": "find_phone",
+"confidence": 0.9781,
+"decision": "auto_route"
+},
+{
+"text": "can you tell me the correct spelling of liaison",
+"label": "spelling",
+"pred": "spelling",
+"confidence": 0.9954,
+"decision": "auto_route"
+},
+{
+"text": "how much gas do i have here",
+"label": "gas",
+"pred": "gas",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "where do i report that my card was lost",
+"label": "report_lost_card",
+"pred": "report_lost_card",
+"confidence": 0.9281,
+"decision": "auto_route"
+},
+{
+"text": "can you help me pick some fun things to do in london during my trip",
+"label": "travel_suggestion",
+"pred": "travel_suggestion",
+"confidence": 0.9976,
+"decision": "auto_route"
+},
+{
+"text": "tell me my routing number at my bank, community trust",
+"label": "routing",
+"pred": "routing",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "what can i do to jump start my car",
+"label": "jump_start",
+"pred": "jump_start",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "tell me the steps as to how to begin a career as a journalist",
+"label": "oos",
+"pred": "user_name",
+"confidence": 0.1794,
+"decision": "escalate"
+},
+{
+"text": "i want to put this on my rock playlist",
+"label": "update_playlist",
+"pred": "update_playlist",
+"confidence": 0.8897,
+"decision": "auto_route"
+},
+{
+"text": "good bye then",
+"label": "goodbye",
+"pred": "goodbye",
+"confidence": 0.9933,
+"decision": "auto_route"
+},
+{
+"text": "see you later",
+"label": "goodbye",
+"pred": "goodbye",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "have an uber sent to take me to the courthouse",
+"label": "uber",
+"pred": "uber",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "how would i say i must be going now if i were german",
+"label": "translate",
+"pred": "translate",
+"confidence": 0.9984,
+"decision": "auto_route"
+},
+{
+"text": "on the way to work is there traffic",
+"label": "traffic",
+"pred": "traffic",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "i would like to book a place to stay in phoenix from the 5th to the 9th of march",
+"label": "book_hotel",
+"pred": "book_hotel",
+"confidence": 0.9936,
+"decision": "auto_route"
+},
+{
+"text": "what does serendipity mean",
+"label": "definition",
+"pred": "definition",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "i need my checking account's interest rate",
+"label": "interest_rate",
+"pred": "interest_rate",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "how to do an oil change",
+"label": "oil_change_how",
+"pred": "oil_change_how",
+"confidence": 0.5495,
+"decision": "escalate"
+},
+{
+"text": "tell me a joke about the topic of mice",
+"label": "tell_joke",
+"pred": "tell_joke",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "what's the apr on my savings account",
+"label": "interest_rate",
+"pred": "apr",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "cancel my reservation for dinner tonight",
+"label": "cancel_reservation",
+"pred": "cancel_reservation",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "i no longer want my reservation anymore",
+"label": "cancel_reservation",
+"pred": "cancel_reservation",
+"confidence": 0.9969,
+"decision": "auto_route"
+},
+{
+"text": "my capital one visa was taken without permission",
+"label": "report_lost_card",
+"pred": "expiration_date",
+"confidence": 0.1251,
+"decision": "escalate"
+},
+{
+"text": "it might go either way",
+"label": "maybe",
+"pred": "maybe",
+"confidence": 0.9955,
+"decision": "auto_route"
+},
+{
+"text": "read my reminder list",
+"label": "reminder",
+"pred": "reminder",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "are there any school closures today",
+"label": "oos",
+"pred": "meeting_schedule",
+"confidence": 0.6633,
+"decision": "auto_route"
+},
+{
+"text": "i need to track the status of my order",
+"label": "order_status",
+"pred": "order_status",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "hello there ai",
+"label": "greeting",
+"pred": "greeting",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "what kind of insurance plan am i in",
+"label": "insurance",
+"pred": "insurance",
+"confidence": 0.9136,
+"decision": "auto_route"
+},
+{
+"text": "change settings to sound like a female",
+"label": "change_accent",
+"pred": "reset_settings",
+"confidence": 0.595,
+"decision": "auto_route"
+},
+{
+"text": "i need to know the conversion between teaspoons and tablespoons",
+"label": "measurement_conversion",
+"pred": "measurement_conversion",
+"confidence": 0.988,
+"decision": "auto_route"
+},
+{
+"text": "remind me of the last date that i got my car checked",
+"label": "last_maintenance",
+"pred": "last_maintenance",
+"confidence": 0.8821,
+"decision": "auto_route"
+},
+{
+"text": "what kind of things do i have to do today",
+"label": "todo_list",
+"pred": "todo_list",
+"confidence": 0.9599,
+"decision": "auto_route"
+},
+{
+"text": "let me know some things i can do in dallas",
+"label": "travel_suggestion",
+"pred": "travel_suggestion",
+"confidence": 0.9978,
+"decision": "auto_route"
+},
+{
+"text": "i would like to transfer $100 from my checking to saving account",
+"label": "transfer",
+"pred": "transfer",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "i wanna know how low are my tires on air",
+"label": "tire_pressure",
+"pred": "tire_pressure",
+"confidence": 0.9984,
+"decision": "auto_route"
+},
+{
+"text": "i want to switch to a new insurance plan",
+"label": "insurance_change",
+"pred": "insurance_change",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "what stores are at my local mall",
+"label": "oos",
+"pred": "restaurant_reviews",
+"confidence": 0.3158,
+"decision": "escalate"
+},
+{
+"text": "remove fencing from my calendar for may 7th",
+"label": "calendar_update",
+"pred": "calendar_update",
+"confidence": 0.9809,
+"decision": "auto_route"
+},
+{
+"text": "how do i use my microwaves defrost",
+"label": "oos",
+"pred": "redeem_rewards",
+"confidence": 0.9203,
+"decision": "auto_route"
+},
+{
+"text": "do my tires have enough pressure",
+"label": "tire_pressure",
+"pred": "tire_pressure",
+"confidence": 0.9987,
+"decision": "auto_route"
+},
+{
+"text": "where is the nearest movie theater to time' square",
+"label": "directions",
+"pred": "directions",
+"confidence": 0.9975,
+"decision": "auto_route"
+},
+{
+"text": "tell me the carry-on rules for my flight",
+"label": "carry_on",
+"pred": "carry_on",
+"confidence": 0.9861,
+"decision": "auto_route"
+},
+{
+"text": "would you tell me my bank balance",
+"label": "balance",
+"pred": "balance",
+"confidence": 0.9995,
+"decision": "auto_route"
+},
+{
+"text": "can you tell me when my tires have to be changed",
+"label": "tire_change",
+"pred": "tire_change",
+"confidence": 0.9988,
+"decision": "auto_route"
+},
+{
+"text": "my luggage has been misplaced",
+"label": "lost_luggage",
+"pred": "lost_luggage",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "will you let me know my bank balance",
+"label": "balance",
+"pred": "balance",
+"confidence": 0.9938,
+"decision": "auto_route"
+},
+{
+"text": "what is happening with the weather in austin",
+"label": "weather",
+"pred": "weather",
+"confidence": 0.994,
+"decision": "auto_route"
+},
+{
+"text": "please reset to factory settings",
+"label": "reset_settings",
+"pred": "reset_settings",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "could you tell me what my credit score is",
+"label": "credit_score",
+"pred": "credit_score",
+"confidence": 0.9954,
+"decision": "auto_route"
+},
+{
+"text": "can i store bread in the freezer indefinitely and it will still be okay",
+"label": "food_last",
+"pred": "food_last",
+"confidence": 0.9961,
+"decision": "auto_route"
+},
+{
+"text": "do you know if l'arpege will ask for reservations",
+"label": "accept_reservations",
+"pred": "accept_reservations",
+"confidence": 0.9715,
+"decision": "auto_route"
+},
+{
+"text": "has my application for discover card gone through yet",
+"label": "application_status",
+"pred": "application_status",
+"confidence": 0.9999,
+"decision": "auto_route"
+},
+{
+"text": "what's the date today",
+"label": "date",
+"pred": "date",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "slow down your voice",
+"label": "change_speed",
+"pred": "change_speed",
+"confidence": 0.9998,
+"decision": "auto_route"
+},
+{
+"text": "do they take reservations at applebeesi",
+"label": "accept_reservations",
+"pred": "accept_reservations",
+"confidence": 1.0,
+"decision": "auto_route"
+},
+{
+"text": "what types of gas can i get for this car",
+"label": "gas_type",
+"pred": "gas_type",
+"confidence": 0.8257,
+"decision": "auto_route"
+},
+{
+"text": "is the earth flat",
+"label": "oos",
+"pred": "weather",
+"confidence": 0.1283,
+"decision": "escalate"
+},
+{
+"text": "time to order and receive a new credit card",
+"label": "replacement_card_duration",
+"pred": "new_card",
+"confidence": 0.5021,
+"decision": "escalate"
+},
+{
+"text": "are people with a mental illness eligible for disability",
+"label": "oos",
+"pred": "restaurant_reviews",
+"confidence": 0.6343,
+"decision": "auto_route"
+},
+{
+"text": "it is false",
+"label": "no",
+"pred": "no",
+"confidence": 0.9954,
+"decision": "auto_route"
+},
+{
+"text": "assure my bank i really am going to california",
+"label": "travel_notification",
+"pred": "travel_notification",
+"confidence": 0.9981,
+"decision": "auto_route"
+},
+{
+"text": "tell me my apr rate",
+"label": "apr",
+"pred": "apr",
+"confidence": 0.9982,
+"decision": "auto_route"
+}
+]
