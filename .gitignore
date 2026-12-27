@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+.env
+train/.venv/
+train/__pycache__/
+data/
