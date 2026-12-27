@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "mkdir -p public && cp index.html core.js model.json model.bin samples.json public/",
+  "outputDirectory": "public",
+  "functions": {
+    "api/**/*.js": { "memory": 1024, "maxDuration": 10 }
+  }
+}
