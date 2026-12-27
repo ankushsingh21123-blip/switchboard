@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchboard - an intent router that knows when not to guess</title>
+<style>
+:root {
+  --ink: #12151c;
+  --muted: #5a6272;
+  --line: #e2e5ec;
+  --bg: #f7f8fa;
+  --accent: #1f6feb;
+  --ok: #1a7f37;
+  --warn: #9a6700;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+header, main, footer { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 40px; }
+h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.02em; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+.lede { font-size: 17px; margin: 0 0 10px; }
+.note { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 20px; margin: 18px 0;
+}
+textarea {
+  width: 100%; padding: 10px 12px; font: inherit; border: 1px solid var(--line);
+  border-radius: 8px; resize: vertical;
+}
+button {
+  font: inherit; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: #fff; cursor: pointer;
+}
+button:hover { filter: brightness(1.06); }
+button.ghost { background: #fff; color: var(--accent); }
+.samples { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.samples button {
+  background: #fff; color: var(--muted); border: 1px solid var(--line);
+  font-size: 13px; padding: 4px 9px; border-radius: 999px;
+}
+.result { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px;
+  font-weight: 600; letter-spacing: 0.01em;
+}
+.badge.auto { background: #e6f4ea; color: var(--ok); }
+.badge.esc { background: #fdf0d5; color: var(--warn); }
+.intent { font-size: 22px; font-weight: 600; margin: 8px 0 2px; }
+.reason { color: var(--muted); font-size: 14px; }
+.bars { margin: 14px 0 0; }
+.bar { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 6px 0; font-size: 14px; }
+.track { position: relative; background: #eef1f6; border-radius: 4px; height: 10px; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 4px; }
+.thumb { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--warn); }
+.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 22px; margin: 12px 0; }
+.stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 13px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; }
+td.n { font-variant-numeric: tabular-nums; }
+ul.escalated { margin: 10px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
+ul.escalated li { margin: 3px 0; }
+footer { padding: 10px 20px 50px; color: var(--muted); font-size: 13px; }
+code { background: #eef1f6; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Switchboard</h1>
+  <p class="lede">A support-intent router. It reads a message, picks one of 150 intents, and decides whether it is confident enough to file it automatically or whether a person should look at it.</p>
+  <p class="note">The model is a 150-class classifier trained on CLINC150. Inference runs here, in your browser: 12,000 features, 1.8 MB of int8 weights, no server call and no API key.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Route one message</h2>
+    <textarea id="text" rows="3" placeholder="e.g. I need to change the pin on my debit card"></textarea>
+    <div class="samples" id="samples"></div>
+    <button id="route">Route it</button>
+    <div id="result" class="result" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Run the held-out slice</h2>
+    <p class="note">200 examples from the test split that the model never trained on: 160 in-scope messages and 40 out-of-scope ones. Every number below is computed in this page, right now, from those 200 predictions. Out-of-scope messages that get auto-routed count as wrong here, so the precision below is lower than the in-scope precision in the model card.</p>
+    <button id="run-batch">Run the 200 examples</button>
+    <div id="batch" class="result" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Model card</h2>
+    <div id="model-card">Loading model...</div>
+  </section>
+</main>
+
+<footer>
+  <p>Code: <a id="repo" href="https://github.com/ankushsingh21123-blip/switchboard">github.com/ankushsingh21123-blip/switchboard</a>. Dataset: CLINC150, CC BY 3.0. Written by Claude (Anthropic) working through Instinct, on Ankush Singh's brief and under his direction.</p>
+  <p>HTTP API for the same model: <a href="https://switchboard-three-eta.vercel.app/api/health">https://switchboard-three-eta.vercel.app/api</a> (<code>/api/route</code>, <code>/api/batch</code>, <code>/api/model</code>).</p>
+</footer>
+
+<script type="module">
+// Demo page. Loads the exported model and runs inference in the browser with the
+// same core module the Node API uses.
+import { Router, unpackModel } from './core.js';
+
+const $ = (id) => document.getElementById(id);
+
+async function load() {
+  const [meta, packed] = await Promise.all([
+    fetch('./model.json').then((r) => r.json()),
+    fetch('./model.bin').then((r) => r.arrayBuffer()),
+  ]);
+  const router = unpackModel(meta, packed);
+  window.__switchboard = router; // lets a test drive the live page directly
+  return router;
+}
+
+function badge(decision) {
+  const el = document.createElement('span');
+  el.className = `badge ${decision === 'auto_route' ? 'auto' : 'esc'}`;
+  el.textContent = decision === 'auto_route' ? 'auto-route' : 'escalate to a human';
+  return el;
+}
+
+function renderPrediction(router, result) {
+  const box = $('result');
+  box.hidden = false;
+  box.replaceChildren();
+  const head = document.createElement('div');
+  head.append(badge(result.decision));
+  const intent = document.createElement('div');
+  intent.className = 'intent';
+  intent.textContent = result.intent;
+  const reason = document.createElement('div');
+  reason.className = 'reason';
+  reason.textContent = result.reason;
+  box.append(head, intent, reason);
+
+  const bars = document.createElement('div');
+  bars.className = 'bars';
+  for (const row of result.top) {
+    const line = document.createElement('div');
+    line.className = 'bar';
+    const label = document.createElement('span');
+    label.textContent = row.intent;
+    const track = document.createElement('div');
+    track.className = 'track';
+    const fill = document.createElement('div');
+    fill.className = 'fill';
+    fill.style.width = `${Math.max(1, row.probability * 100)}%`;
+    const thumb = document.createElement('div');
+    thumb.className = 'thumb';
+    thumb.style.left = `${router.threshold * 100}%`;
+    thumb.title = `escalation threshold ${router.threshold}`;
+    track.append(fill, thumb);
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = `${(row.probability * 100).toFixed(1)}%`;
+    line.append(label, track, num);
+    bars.append(line);
+  }
+  const legend = document.createElement('p');
+  legend.className = 'note';
+  legend.textContent = `The vertical mark is the escalation threshold (${router.threshold}). Anything to its left goes to a person.`;
+  box.append(bars, legend);
+}
+
+function renderBatch(summary) {
+  const box = $('batch');
+  box.hidden = false;
+  box.replaceChildren();
+  const stats = document.createElement('div');
+  stats.className = 'stats';
+  const add = (value, label) => {
+    const d = document.createElement('div');
+    d.className = 'stat';
+    const b = document.createElement('b');
+    b.textContent = value;
+    const s = document.createElement('span');
+    s.textContent = label;
+    d.append(b, s);
+    stats.append(d);
+  };
+  add(`${summary.n}`, 'examples');
+  add(`${summary.autoRouted}`, 'auto-routed');
+  add(`${summary.autoRoutedShare}%`, 'of all messages auto-routed');
+  add(`${summary.precision}%`, 'of auto-routed were correct');
+  add(`${summary.oosEscalated}/${summary.oosTotal}`, 'out-of-scope escalated');
+  box.append(stats);
+
+  const table = document.createElement('table');
+  table.innerHTML = `<thead><tr><th>Message</th><th>True intent</th><th>Predicted</th><th>Conf.</th><th>Decision</th></tr></thead>`;
+  const tbody = document.createElement('tbody');
+  for (const row of summary.rows.slice(0, 8)) {
+    const tr = document.createElement('tr');
+    const cells = [row.text, row.label, row.predicted, `${(row.confidence * 100).toFixed(1)}%`, row.decision === 'auto_route' ? 'auto' : 'escalated'];
+    for (const c of cells) {
+      const td = document.createElement('td');
+      td.textContent = c;
+      tr.append(td);
+    }
+    tbody.append(tr);
+  }
+  table.append(tbody);
+  const caption = document.createElement('p');
+  caption.className = 'note';
+  caption.textContent = 'First 8 of the 200 rows, in the order they were scored.';
+  box.append(table, caption);
+}
+
+function renderModelCard(router) {
+  const m = router.metrics;
+  const el = $('model-card');
+  el.replaceChildren();
+  const rows = [
+    ['Model', 'TF-IDF (unigrams + bigrams) + multinomial logistic regression, 150 intents'],
+    ['Trained on', `CLINC150 train split, ${m.train_size.toLocaleString()} messages`],
+    ['Test accuracy', `${(m.test_accuracy * 100).toFixed(1)}%`],
+    ['Test macro F1', m.test_macro_f1.toFixed(3)],
+    ['Top-3 accuracy', `${(m.test_top3_accuracy * 100).toFixed(1)}%`],
+    ['Calibration (ECE) before temperature scaling', m.dev_ece_before_temperature.toFixed(3)],
+    ['Calibration (ECE) after temperature scaling', m.dev_ece_after_temperature.toFixed(3)],
+    ['Auto-route threshold', m.threshold],
+    ['Auto-route coverage / precision on test', `${(m.test_auto_route_coverage * 100).toFixed(1)}% / ${(m.test_auto_route_precision * 100).toFixed(1)}%`],
+    ['Out-of-scope messages escalated', `${(m.test_escalation_rate_on_oos * 100).toFixed(1)}%`],
+    ['Out-of-scope detection AUROC', m.oos_auroc.toFixed(3)],
+  ];
+  const table = document.createElement('table');
+  const tbody = document.createElement('tbody');
+  for (const [k, v] of rows) {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.textContent = k;
+    const td = document.createElement('td');
+    td.className = 'n';
+    td.textContent = v;
+    tr.append(th, td);
+    tbody.append(tr);
+  }
+  table.append(tbody);
+  const note = document.createElement('p');
+  note.className = 'note';
+  note.textContent = 'Full numbers, the training script and the evaluation code are in the repository. The 0.59 threshold was fitted on the development split to reach 95% precision on auto-routed messages, then applied unchanged to the test split.';
+  el.append(table, note);
+}
+
+const router = await load();
+renderModelCard(router);
+
+const examples = [
+  'I need to change the pin on my debit card',
+  'how much did I spend at whole foods last month',
+  'book me a table for two in the north end tomorrow at 7',
+  'is my flight to denver going to be delayed',
+  'who won the super bowl in 1998',
+];
+const chipBox = $('samples');
+for (const text of examples) {
+  const b = document.createElement('button');
+  b.textContent = text;
+  b.addEventListener('click', () => {
+    $('text').value = text;
+    renderPrediction(router, router.predict(text));
+  });
+  chipBox.append(b);
+}
+
+$('route').addEventListener('click', () => {
+  const text = $('text').value.trim();
+  if (!text) return;
+  renderPrediction(router, router.predict(text));
+});
+
+$('run-batch').addEventListener('click', async () => {
+  const samples = await fetch('./samples.json').then((r) => r.json());
+  const rows = samples.map((s) => {
+    const p = router.predict(s.text);
+    return { text: s.text, label: s.label, predicted: p.intent, confidence: p.confidence, decision: p.decision };
+  });
+  const auto = rows.filter((r) => r.decision === 'auto_route');
+  const correct = auto.filter((r) => r.predicted === r.label).length;
+  const oos = rows.filter((r) => r.label === 'oos');
+  renderBatch({
+    n: rows.length,
+    autoRouted: auto.length,
+    autoRoutedShare: ((auto.length / rows.length) * 100).toFixed(1),
+    precision: auto.length ? ((correct / auto.length) * 100).toFixed(1) : 'n/a',
+    oosEscalated: oos.filter((r) => r.decision === 'escalate').length,
+    oosTotal: oos.length,
+    rows,
+  });
+});
+</script>
+</body>
+</html>
