@@ -113,7 +113,7 @@ test('unpackModel rejects a file that is not a model', () => {
 
 test('HTTP API: health, model card and intents', async () => {
   const server = createApp(router);
-  await new Promise((r) => server.listen(0, r));
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
     const h = await (await fetch(`${base}/api/health`)).json();
@@ -133,7 +133,7 @@ test('HTTP API: health, model card and intents', async () => {
 
 test('HTTP API: routing one message and rejecting bad input', async () => {
   const server = createApp(router);
-  await new Promise((r) => server.listen(0, r));
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   const post = (p, body) =>
     fetch(`${base}${p}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: typeof body === 'string' ? body : JSON.stringify(body) });
@@ -153,9 +153,38 @@ test('HTTP API: routing one message and rejecting bad input', async () => {
   }
 });
 
+test('HTTP API: JSON null and non-object bodies are client errors on every prediction route', async (t) => {
+  const server = createApp(router);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  for (const path of ['route', 'batch', 'route/batch']) {
+    for (const body of ['null', 'false', '42', '[]', '"message"']) {
+      const res = await fetch(`http://127.0.0.1:${server.address().port}/api/${path}`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body,
+      });
+      assert.equal(res.status, 400, path + ' ' + body);
+      assert.equal((await res.json()).error.code, 'invalid_request');
+    }
+  }
+});
+
+test('HTTP API: validation finishes before scoring any item in an invalid batch', async (t) => {
+  let calls = 0;
+  const server = createApp({ predict(text) { calls += 1; return router.predict(text); } });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const messages = [...Array(199).fill({ text: 'book a table' }), { text: ' ' }];
+  const res = await fetch(`http://127.0.0.1:${server.address().port}/api/batch`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages }),
+  });
+  assert.equal(res.status, 400);
+  assert.match((await res.json()).error.message, /messages\[199\]/);
+  assert.equal(calls, 0);
+});
+
 test('HTTP API: the single-segment batch alias returns the same summary', async () => {
   const server = createApp(router);
-  await new Promise((r) => server.listen(0, r));
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
     const res = await fetch(`${base}/api/batch`, {
@@ -175,7 +204,7 @@ test('HTTP API: the single-segment batch alias returns the same summary', async 
 
 test('HTTP API: batch routing reports an honest summary', async () => {
   const server = createApp(router);
-  await new Promise((r) => server.listen(0, r));
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
     const res = await fetch(`${base}/api/route/batch`, {
@@ -201,7 +230,7 @@ test('HTTP API: batch routing reports an honest summary', async () => {
 
 test('HTTP API: serves the demo page and the model file', async () => {
   const server = createApp(router);
-  await new Promise((r) => server.listen(0, r));
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
     const page = await fetch(`${base}/`);

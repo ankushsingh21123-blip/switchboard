@@ -51,7 +51,7 @@ function fail(res, status, code, message) {
   send(res, status, { error: { code, message } });
 }
 
-async function readJson(req) {
+async function readObject(req) {
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
@@ -60,11 +60,16 @@ async function readJson(req) {
     chunks.push(chunk);
   }
   if (chunks.length === 0) throw Object.assign(new Error('request body is empty'), { status: 400 });
+  let body;
   try {
-    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
   } catch {
     throw Object.assign(new Error('request body is not valid JSON'), { status: 400 });
   }
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+    throw Object.assign(new Error('request body must be a JSON object'), { status: 400 });
+  }
+  return body;
 }
 
 function checkText(value, field) {
@@ -114,25 +119,23 @@ export function createApp(router) {
         return send(res, 200, { metrics: router.metrics });
       }
       if (route === 'POST /api/route') {
-        const body = await readJson(req);
+        const body = await readObject(req);
         const text = checkText(body.text, 'text');
         return send(res, 200, router.predict(text, { k: 3 }));
       }
       // /api/batch is the hosted path: Vercel's api/[...path] catch-all only matches one
       // segment, so the two-segment path below works on the local server only.
       if (route === 'POST /api/route/batch' || route === 'POST /api/batch') {
-        const body = await readJson(req);
+        const body = await readObject(req);
         if (!Array.isArray(body.messages) || body.messages.length === 0) {
           return fail(res, 400, 'invalid_request', 'messages must be a non-empty array');
         }
         if (body.messages.length > 200) {
           return fail(res, 400, 'invalid_request', 'messages is limited to 200 items per request');
         }
-        const items = body.messages.map((m, i) => {
-          const text = checkText(typeof m === 'string' ? m : m && m.text, `messages[${i}].text`);
-          const p = router.predict(text, { k: 3 });
-          return { index: i, text, ...p };
-        });
+        const texts = body.messages.map((m, i) =>
+          checkText(typeof m === 'string' ? m : m?.text, `messages[${i}].text`));
+        const items = texts.map((text, index) => ({ index, text, ...router.predict(text, { k: 3 }) }));
         const auto = items.filter((i) => i.decision === 'auto_route').length;
         return send(res, 200, {
           count: items.length,

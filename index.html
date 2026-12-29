@@ -72,6 +72,16 @@ ul.escalated { margin: 10px 0 0; padding-left: 18px; font-size: 14px; color: var
 ul.escalated li { margin: 3px 0; }
 footer { padding: 10px 20px 50px; color: var(--muted); font-size: 13px; }
 code { background: #eef1f6; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+button:disabled { opacity: .6; cursor: default; }
+.card, footer { overflow-wrap: anywhere; }
+.controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.controls select { font: inherit; padding: 8px; max-width: 100%; }
+.scroll { overflow-x: auto; }
+.scroll table { min-width: 620px; }
+@media (max-width: 540px) {
+  .bar { grid-template-columns: 1fr 60px; gap: 4px; }
+  .bar > :first-child { grid-column: 1 / -1; }
+}
 </style>
 </head>
 <body>
@@ -84,22 +94,25 @@ code { background: #eef1f6; padding: 1px 5px; border-radius: 4px; font-size: 13p
 <main>
   <section class="card">
     <h2>Route one message</h2>
-    <textarea id="text" rows="3" placeholder="e.g. I need to change the pin on my debit card"></textarea>
+    <p id="model-status" class="note" role="status">Loading model...</p>
+    <button id="retry-model" hidden>Retry loading model</button>
+    <textarea aria-label="Support message" id="text" rows="3" placeholder="e.g. I need to change the pin on my debit card"></textarea>
     <div class="samples" id="samples"></div>
-    <button id="route">Route it</button>
-    <div id="result" class="result" hidden></div>
+    <button id="route" disabled>Route it</button>
+    <div id="result" role="status" class="result" hidden></div>
   </section>
 
   <section class="card">
     <h2>Run the held-out slice</h2>
     <p class="note">200 examples from the test split that the model never trained on: 160 in-scope messages and 40 out-of-scope ones. Every number below is computed in this page, right now, from those 200 predictions. Out-of-scope messages that get auto-routed count as wrong here, so the precision below is lower than the in-scope precision in the model card.</p>
-    <button id="run-batch">Run the 200 examples</button>
+    <button id="run-batch" disabled>Run the 200 examples</button>
+    <p id="batch-status" class="note" role="status"></p>
     <div id="batch" class="result" hidden></div>
   </section>
 
   <section class="card">
     <h2>Model card</h2>
-    <div id="model-card">Loading model...</div>
+    <div id="model-card">Metrics appear when the model is ready.</div>
   </section>
 </main>
 
@@ -115,10 +128,16 @@ import { Router, unpackModel } from './core.js';
 
 const $ = (id) => document.getElementById(id);
 
+async function download(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error('Could not load ' + path);
+  return response;
+}
+
 async function load() {
   const [meta, packed] = await Promise.all([
-    fetch('./model.json').then((r) => r.json()),
-    fetch('./model.bin').then((r) => r.arrayBuffer()),
+    download('./model.json').then((r) => r.json()),
+    download('./model.bin').then((r) => r.arrayBuffer()),
   ]);
   const router = unpackModel(meta, packed);
   window.__switchboard = router; // lets a test drive the live page directly
@@ -201,21 +220,59 @@ function renderBatch(summary) {
   const table = document.createElement('table');
   table.innerHTML = `<thead><tr><th>Message</th><th>True intent</th><th>Predicted</th><th>Conf.</th><th>Decision</th></tr></thead>`;
   const tbody = document.createElement('tbody');
-  for (const row of summary.rows.slice(0, 8)) {
-    const tr = document.createElement('tr');
-    const cells = [row.text, row.label, row.predicted, `${(row.confidence * 100).toFixed(1)}%`, row.decision === 'auto_route' ? 'auto' : 'escalated'];
-    for (const c of cells) {
-      const td = document.createElement('td');
-      td.textContent = c;
-      tr.append(td);
-    }
-    tbody.append(tr);
-  }
   table.append(tbody);
+  const scroll = document.createElement('div');
+  scroll.className = 'scroll';
+  scroll.tabIndex = 0;
+  scroll.setAttribute('role', 'region');
+  scroll.setAttribute('aria-label', 'Scored messages');
+  scroll.append(table);
+  const controls = document.createElement('div');
+  controls.className = 'controls';
+  controls.innerHTML = '<select aria-label="Filter messages">' +
+    '<option value="all">All messages</option><option value="auto_route">Auto-routed</option>' +
+    '<option value="escalate">Escalated</option><option value="errors">Incorrect auto-routes</option>' +
+    '</select><button class="ghost">Previous</button><button class="ghost">Next</button>';
+  const [filter, previous, next] = controls.children;
   const caption = document.createElement('p');
   caption.className = 'note';
-  caption.textContent = 'First 8 of the 200 rows, in the order they were scored.';
-  box.append(table, caption);
+  caption.setAttribute('role', 'status');
+  box.append(controls, caption, scroll);
+  const limit = 10;
+  let start = 0;
+  function showPage(offset) {
+    start = offset;
+    const rows = summary.rows.filter((row) => {
+      if (filter.value === 'errors') return row.decision === 'auto_route' && row.predicted !== row.label;
+      return filter.value === 'all' || filter.value === row.decision;
+    });
+    tbody.replaceChildren();
+    for (const row of rows.slice(start, start + limit)) {
+      const tr = document.createElement('tr');
+      const cells = [row.text, row.label, row.predicted, `${(row.confidence * 100).toFixed(1)}%`, row.decision === 'auto_route' ? 'auto' : 'escalated'];
+      for (const c of cells) {
+        const td = document.createElement('td');
+        td.textContent = c;
+        tr.append(td);
+      }
+      tbody.append(tr);
+    }
+    const end = Math.min(start + limit, rows.length);
+    previous.disabled = start === 0;
+    next.disabled = end === rows.length;
+    caption.textContent = rows.length ? (start + 1) + '–' + end + ' of ' + rows.length : 'No matches';
+    scroll.scrollLeft = 0;
+  }
+  filter.onchange = () => showPage(0);
+  previous.onclick = () => {
+    showPage(start - limit);
+    if (previous.disabled) next.focus();
+  };
+  next.onclick = () => {
+    showPage(start + limit);
+    if (next.disabled) previous.focus();
+  };
+  showPage(0);
 }
 
 function renderModelCard(router) {
@@ -254,8 +311,26 @@ function renderModelCard(router) {
   el.append(table, note);
 }
 
-const router = await load();
-renderModelCard(router);
+let router;
+async function initialize() {
+  const retry = $('retry-model');
+  retry.disabled = true;
+  $('model-status').textContent = 'Loading model...';
+  try {
+    router = await load();
+    renderModelCard(router);
+    $('model-status').textContent = 'Model ready. Messages stay in this browser.';
+    $('route').disabled = $('run-batch').disabled = false;
+    $('samples').querySelectorAll('button').forEach((b) => { b.disabled = false; });
+    if (!retry.hidden && document.activeElement === document.body) $('text').focus();
+    retry.hidden = true;
+  } catch {
+    $('model-status').textContent = 'Model unavailable. Retry to keep working with your message.';
+    retry.disabled = retry.hidden = false;
+    if (document.activeElement === document.body) retry.focus();
+  }
+}
+$('retry-model').onclick = initialize;
 
 const examples = [
   'I need to change the pin on my debit card',
@@ -267,6 +342,7 @@ const examples = [
 const chipBox = $('samples');
 for (const text of examples) {
   const b = document.createElement('button');
+  b.disabled = true;
   b.textContent = text;
   b.addEventListener('click', () => {
     $('text').value = text;
@@ -277,29 +353,50 @@ for (const text of examples) {
 
 $('route').addEventListener('click', () => {
   const text = $('text').value.trim();
-  if (!text) return;
+  if (!text) {
+    $('text').focus();
+    $('model-status').textContent = 'Enter a support message to route.';
+    return;
+  }
+  $('model-status').textContent = 'Model ready. Messages stay in this browser.';
   renderPrediction(router, router.predict(text));
 });
 
 $('run-batch').addEventListener('click', async () => {
-  const samples = await fetch('./samples.json').then((r) => r.json());
-  const rows = samples.map((s) => {
-    const p = router.predict(s.text);
-    return { text: s.text, label: s.label, predicted: p.intent, confidence: p.confidence, decision: p.decision };
-  });
-  const auto = rows.filter((r) => r.decision === 'auto_route');
-  const correct = auto.filter((r) => r.predicted === r.label).length;
-  const oos = rows.filter((r) => r.label === 'oos');
-  renderBatch({
-    n: rows.length,
-    autoRouted: auto.length,
-    autoRoutedShare: ((auto.length / rows.length) * 100).toFixed(1),
-    precision: auto.length ? ((correct / auto.length) * 100).toFixed(1) : 'n/a',
-    oosEscalated: oos.filter((r) => r.decision === 'escalate').length,
-    oosTotal: oos.length,
-    rows,
-  });
+  const button = $('run-batch');
+  if (button.disabled) return;
+  button.disabled = true;
+  $('batch-status').textContent = 'Scoring examples...';
+  try {
+    const samples = await download('./samples.json').then((r) => r.json());
+    if (!Array.isArray(samples) || samples.length !== 200) throw new Error('Incomplete samples');
+    const rows = samples.map((s) => {
+      const p = router.predict(s.text);
+      return { text: s.text, label: s.label, predicted: p.intent, confidence: p.confidence, decision: p.decision };
+    });
+    const auto = rows.filter((r) => r.decision === 'auto_route');
+    const correct = auto.filter((r) => r.predicted === r.label).length;
+    const oos = rows.filter((r) => r.label === 'oos');
+    renderBatch({
+      n: rows.length,
+      autoRouted: auto.length,
+      autoRoutedShare: ((auto.length / rows.length) * 100).toFixed(1),
+      precision: auto.length ? ((correct / auto.length) * 100).toFixed(1) : 'n/a',
+      oosEscalated: oos.filter((r) => r.decision === 'escalate').length,
+      oosTotal: oos.length,
+      rows,
+    });
+    $('batch-status').textContent = 'Scored all 200 examples.';
+    button.textContent = 'Run again';
+  } catch {
+    $('batch-status').textContent = 'Could not score the examples. Please retry.';
+    button.textContent = 'Retry examples';
+  } finally {
+    button.disabled = false;
+    if (document.activeElement === document.body) button.focus();
+  }
 });
+initialize();
 </script>
 </body>
 </html>

@@ -7,7 +7,7 @@ It reads one message, picks one of 150 support intents, and decides whether it i
 - Repository: https://github.com/ankushsingh21123-blip/switchboard
 - Demo: https://switchboard-three-eta.vercel.app and https://ankushsingh21123-blip.github.io/switchboard/
 - API: https://switchboard-three-eta.vercel.app/api/health, `/api/route`, `/api/batch`, `/api/model`, `/api/intents`, `/api/evaluation`
-- Tests: 18, run with `npm test`
+- Tests: 20, run with `npm test`
 - Model: TF-IDF word unigrams and bigrams plus multinomial logistic regression, 150 classes, 12,000 features, trained with scikit-learn and exported as int8 weights for a dependency-free JavaScript implementation
 
 ## The problem
@@ -103,10 +103,12 @@ Errors are JSON with a stable shape (`{"error":{"code","message"}}`): 400 for an
 
 ```bash
 npm start          # http://localhost:3000, no install step, no dependencies
-npm test           # 18 tests, no install step
+npm test           # 20 tests, no install step
 ```
 
-The tests cover tokenisation, the L2-normalised vector, the probability distribution, the threshold decision, an ambiguous message being escalated rather than mis-filed, a message with no learnable content being escalated, determinism, the exported model's internal consistency, the HTTP routes (including bad input, the batch alias and path traversal), and a parity test that replays 400 held-out messages through the JavaScript implementation and asserts it agrees with the scikit-learn model that produced them: 399 of 400 labels, 398 of 400 decisions, mean confidence difference 0.002, and the single disagreement is a near-tie at 0.502 against 0.495.
+The demo lets you page through all 200 messages and filter by decision or incorrect auto-routes. You can retry a failed model or example download without reloading the page.
+
+The tests cover rejection of non-object requests, validation of the entire batch before inference, tokenisation, the L2-normalised vector, the probability distribution, the threshold decision, an ambiguous message being escalated rather than mis-filed, a message with no learnable content being escalated, determinism, the exported model's internal consistency, the HTTP routes (including bad input, the batch alias and path traversal), and a parity test that replays 400 held-out messages through the JavaScript implementation and asserts it agrees with the scikit-learn model that produced them: 399 of 400 labels, 398 of 400 decisions, mean confidence difference 0.002, and the single disagreement is a near-tie at 0.502 against 0.495.
 
 ## Files
 
